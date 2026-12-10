@@ -1,6 +1,6 @@
 [package]
 name = "forwarded-header-value"
-version = "0.2.0"
+version = "0.2.1"
 edition = "2021"
 authors = ["James Brown <roguelazer@roguelazer.com>", "EasyPost <oss@easypost.com>"]
 description = "Parser for values from the Forwarded header (RFC 7239)"

@@ -1,5 +1,9 @@
 ChangeLog
 =========
+0.2.1
+----
+- No changes from v0.2.0, just fixing issues with release automation workflow
+
 0.2.0
 ----
 - Update thiserror and nonempty
