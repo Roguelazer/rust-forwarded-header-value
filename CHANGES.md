@@ -1,5 +1,9 @@
 ChangeLog
 =========
+Upcoming
+--------
+- Drop `thiserror` in favor of a manual Error impl
+
 0.2.0
 ----
 - Update thiserror and nonempty
