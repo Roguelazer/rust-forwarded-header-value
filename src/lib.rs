@@ -258,7 +258,7 @@ impl ForwardedHeaderValue {
     }
 
     /// Iterate through all ForwardedStanzas
-    pub fn iter(&self) -> ForwardedHeaderValueIterator {
+    pub fn iter(&self) -> ForwardedHeaderValueIterator<'_> {
         ForwardedHeaderValueIterator {
             head: Some(&self.values.head),
             tail: &self.values.tail,
