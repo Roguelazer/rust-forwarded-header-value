@@ -10,8 +10,5 @@ license = "ISC"
 keywords = ["http"]
 rust-version = "1.79"
 
-# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
-
 [dependencies]
-thiserror = "2"
 nonempty = "0.12"

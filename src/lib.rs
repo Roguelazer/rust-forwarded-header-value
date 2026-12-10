@@ -7,7 +7,6 @@ use std::net::{IpAddr, SocketAddr};
 use std::str::FromStr;
 
 use nonempty::NonEmpty;
-use thiserror::Error;
 
 #[derive(Debug, PartialEq, Eq, Clone, Copy)]
 /// HTTP protocol from the remote host
@@ -338,24 +337,53 @@ impl IntoIterator for ForwardedHeaderValue {
     }
 }
 
-#[derive(Error, Debug)]
+#[derive(Debug)]
 #[allow(missing_docs)]
 /// Errors that can occur while parsing a ForwardedHeaderValue
 pub enum ForwardedHeaderValueParseError {
-    #[error("Header is empty")]
     HeaderIsEmpty,
-    #[error("Stanza contained illegal part {0}")]
     InvalidPart(String),
-    #[error("Stanza specified an invalid protocol")]
     InvalidProtocol,
-    #[error("Identifier specified an invalid or malformed IP address")]
     InvalidAddress,
-    #[error("Identifier specified an invalid or malformed port")]
     InvalidPort,
-    #[error("Identifier specified uses an obfuscated node ({0:?}) that is invalid")]
     InvalidObfuscatedNode(String),
-    #[error("Identifier specified an invalid or malformed IP address")]
-    IpParseErr(#[from] std::net::AddrParseError),
+    IpParseErr(std::net::AddrParseError),
+}
+
+impl std::fmt::Display for ForwardedHeaderValueParseError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::HeaderIsEmpty => write!(f, "Header is empty"),
+            Self::InvalidPart(s) => write!(f, "Stanza contained an illegal part {s}"),
+            Self::InvalidProtocol => write!(f, "Stanza specified an invalid protocol"),
+            Self::InvalidAddress => {
+                write!(f, "Identifier specified an invalid or malformed IP address")
+            }
+            Self::InvalidPort => write!(f, "Identifier specified an invalid or malformed port"),
+            Self::InvalidObfuscatedNode(s) => write!(
+                f,
+                "Identifier specified uses an obfuscated node ({s:?}) that is invalid"
+            ),
+            Self::IpParseErr(_) => {
+                write!(f, "Identifier specified an invalid or malformed IP address")
+            }
+        }
+    }
+}
+
+impl From<std::net::AddrParseError> for ForwardedHeaderValueParseError {
+    fn from(value: std::net::AddrParseError) -> Self {
+        Self::IpParseErr(value)
+    }
+}
+
+impl std::error::Error for ForwardedHeaderValueParseError {
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
+        match self {
+            Self::IpParseErr(e) => Some(e as _),
+            _ => None,
+        }
+    }
 }
 
 impl FromStr for ForwardedHeaderValue {
